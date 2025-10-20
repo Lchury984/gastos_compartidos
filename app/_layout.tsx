@@ -1,24 +1,22 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import { Tabs, Stack } from 'expo-router';
 import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { ExpensesProvider } from '../context/ExpensesContext';
+import { Ionicons } from '@expo/vector-icons';
 
 export const unstable_settings = {
   anchor: '(tabs)',
 };
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <ExpensesProvider>
+      <Tabs>
+        <Tabs.Screen name="index" options={{ title: "Inicio", tabBarIcon: () => <Ionicons name="home" size={20} /> }} />
+        <Tabs.Screen name="balance" options={{ title: "Balance", tabBarIcon: () => <Ionicons name="calculator" size={20} /> }} />
+        <Tabs.Screen name="recibos" options={{ title: "Recibos", tabBarIcon: () => <Ionicons name="image" size={20} /> }} />
+        <Tabs.Screen name="reporte" options={{ title: "Reporte", tabBarIcon: () => <Ionicons name="document-text" size={20} /> }} />
+      </Tabs>
+      <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+    </ExpensesProvider>
   );
 }
